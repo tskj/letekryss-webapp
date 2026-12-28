@@ -11,12 +11,6 @@
   --decoy: #ff8f7a;
 }
 
-.disable-scrolling {
-  position: fixed;
-  width: 100%;
-  overflow: hidden;
-}
-
 .App {
   text-align: center;
   overflow: hidden;
@@ -61,6 +55,10 @@
 
 .grid {
   display : grid;
+  /* a drag on the board marks a word, so the browser mustn't scroll, zoom or
+     bounce the page under the finger (the touchmove listener can't stop it,
+     it's passive) */
+  touch-action: none;
   grid-template-columns: repeat(var(--board-size), var(--letter-size));
   grid-template-rows: repeat(var(--board-size), var(--letter-size));
 

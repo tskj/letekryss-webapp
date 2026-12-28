@@ -1415,6 +1415,12 @@ export const App = () => {
                     }
                   }}
                   onTouchStart={(e) => {
+                    // a second finger is a pinch, not a word
+                    if (e.touches.length > 1) {
+                      setIsSelecting(false);
+                      return;
+                    }
+
                     (mouseCoord.current as any) = {
                       clientX: e.touches[0].clientX,
                       clientY: e.touches[0].clientY,
@@ -1441,8 +1447,6 @@ export const App = () => {
                       };
                     }
 
-                    // Add a class to the body with the required CSS to disable scrolling
-                    document.body.classList.add("disable-scrolling");
                     thisIsATouchDevice = true;
 
                     if (!isSelecting) {
@@ -1454,6 +1458,10 @@ export const App = () => {
                   }}
                   data-i={i}
                   data-j={j}
+                  // the browser took the touch over (a pan, a zoom, a system
+                  // gesture), so there's no touchend, and the next touch
+                  // would carry on from this start
+                  onTouchCancel={() => setIsSelecting(false)}
                   onTouchEnd={async (e) => {
                     const touch = e.changedTouches[0];
                     let touchX = touch.clientX;
